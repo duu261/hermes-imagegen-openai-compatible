@@ -1,5 +1,7 @@
 # hermes-imagegen-openai-compatible
 
+English | [Tiếng Việt](README.vi.md) | [简体中文](README.zh-CN.md)
+
 GPT Image for [Hermes Agent](https://github.com/NousResearch/hermes-agent) through your own gateway:
 [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) (CPA), [New API](https://github.com/QuantumNous/new-api),
 or any server that speaks the OpenAI Images API (`/v1/images/generations` and `/v1/images/edits`).
