@@ -1,5 +1,5 @@
 name: openai-compatible
-version: 2.0.2
+version: 2.1.0
 manifest_version: 2
 requires_hermes: ">=0.20.1"
 description: GPT Image through CLIProxyAPI, New API, or any OpenAI Images-compatible gateway
@@ -21,6 +21,12 @@ config_schema:
     default: OPENAI_COMPAT_IMAGE_API_KEY
     label: Key variable
     description: "Name of the .env variable holding the gateway key. Point it at a key you already have instead of copying it."
+  response_format:
+    type: str
+    default: omit
+    choices: [omit, b64_json]
+    label: Image response format
+    description: "Leave unset on the wire by default. Choose b64_json on gateways that support inline image data and require authentication for output URLs."
   quality:
     type: str
     default: medium

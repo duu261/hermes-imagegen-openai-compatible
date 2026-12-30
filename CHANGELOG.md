@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 (unreleased)
+
+- Add an optional `response_format: b64_json` setting for gateways with authenticated image URLs.
+  The default keeps the field out of generation and edit requests.
+
 ## 2.0.2
 
 - Source-image URLs now go through Hermes' SSRF guard (`tools.url_safety.is_safe_url` plus
