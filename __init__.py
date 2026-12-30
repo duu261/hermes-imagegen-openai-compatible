@@ -39,7 +39,7 @@ except ImportError:  # pragma: no cover - older Hermes
 logger = logging.getLogger(__name__)
 
 PLUGIN_NAME = "openai-compatible"
-PLUGIN_VERSION = "2.0.2"
+PLUGIN_VERSION = "2.1.0"
 USER_AGENT = f"hermes-imagegen-openai-compatible/{PLUGIN_VERSION}"
 
 DEFAULT_MODEL = "gpt-image-2"
@@ -435,6 +435,9 @@ class OpenAICompatibleImageGenProvider(ImageGenProvider):
             return fail(str(exc), "io_error")
 
         request: Dict[str, Any] = {"model": api_model, "prompt": prompt, "n": 1}
+        # Some gateways protect output URLs. Ask for inline bytes only when configured.
+        if self._setting("response_format") == "b64_json":
+            request["response_format"] = "b64_json"
         size = SIZES[aspect]
         if quality is not None:
             request["size"] = size

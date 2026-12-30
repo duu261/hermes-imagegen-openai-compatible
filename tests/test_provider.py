@@ -238,6 +238,24 @@ class ProviderTests(unittest.TestCase):
         self.assertNotIn("size", call)
         self.assertNotIn("quality", call)
 
+    def test_inline_response_is_opt_in_for_generation_and_edits(self):
+        plugin = self.make(response_format="b64_json")
+        self.assertTrue(plugin.generate("draw", model="flux.2-klein-4b")["success"])
+        call = self.call()
+        self.assertEqual(call["response_format"], "b64_json")
+        self.assertNotIn("quality", call)
+        self.assertNotIn("size", call)
+
+        source = "data:image/png;base64," + base64.b64encode(PNG_1536x1024).decode()
+        self.assertTrue(plugin.generate("edit", image_url=source, model="gpt-image-2")["success"])
+        self.assertEqual(self.call(1, kind="edit_calls")["response_format"], "b64_json")
+
+    def test_no_response_format_by_default_or_for_unknown_values(self):
+        self.make().generate("draw", model="gpt-image-2")
+        self.assertNotIn("response_format", self.call())
+        self.make(response_format="unexpected").generate("draw", model="flux")
+        self.assertNotIn("response_format", self.call(1))
+
     def test_legacy_model_env_used_when_hermes_passes_none(self):
         with patch.dict(os.environ, {"OPENAI_COMPAT_IMAGE_MODEL": "gpt-image-2.5-flare"}):
             self.make().generate("draw")

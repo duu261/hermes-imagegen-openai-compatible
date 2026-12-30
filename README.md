@@ -76,6 +76,7 @@ hermes config set plugins.entries.openai-compatible.settings.key_env MY_GATEWAY_
 |---|---|---|
 | `base_url` | none (required) | Gateway API root, normally ending in `/v1`. HTTPS, or plain HTTP to a private address (see below). |
 | `key_env` | `OPENAI_COMPAT_IMAGE_API_KEY` | Name of the `.env` variable holding the key. Empty key = keyless local gateway. |
+| `response_format` | `omit` | Set `b64_json` to request inline images for generation and edits if downloading a LocalAI output URL returns HTTP 401. Leave `omit` for gateways that reject this parameter. No gateway key is forwarded to output URLs. |
 | `quality` | `medium` | `auto`, `low`, `medium`, `high`, `xhigh` or `max`, sent for GPT image models. |
 
 The model comes from `image_gen.model`. A quality suffix overrides the `quality` setting for that
